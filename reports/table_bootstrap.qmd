@@ -1,0 +1,17 @@
+---
+title: "Bootstrap exercise output"
+format: html
+editor: source
+embed-resources: true
+---
+
+```{r}
+#| echo: false
+#| warning: false
+library(kableExtra)
+library(here)
+bootout <- read.table("../outputs/boottable.txt", header = TRUE) 
+kable(bootout[,c(1,2,4,5)], col.names = c("Mortality", "Observed median difference",
+                             "CI method", "Bootstrap CI"))
+```
+
