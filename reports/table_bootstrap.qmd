@@ -9,7 +9,6 @@ embed-resources: true
 #| echo: false
 #| warning: false
 library(kableExtra)
-library(here)
 bootout <- read.table("../outputs/boottable.txt", header = TRUE) 
 
 bootout$BootMed <- NULL
