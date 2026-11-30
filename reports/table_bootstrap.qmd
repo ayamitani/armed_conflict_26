@@ -1,6 +1,6 @@
 ---
 title: "Bootstrap exercise output"
-format: html
+format: pdf
 editor: source
 embed-resources: true
 ---
@@ -11,7 +11,24 @@ embed-resources: true
 library(kableExtra)
 library(here)
 bootout <- read.table("../outputs/boottable.txt", header = TRUE) 
-kable(bootout[,c(1,2,4,5)], col.names = c("Mortality", "Observed median difference",
-                             "CI method", "Bootstrap CI"))
-```
 
+bootout$BootMed <- NULL
+bootout$ObsMed <- sprintf("%.2f", bootout$ObsMed)
+bootout$BootCIs <- vapply(
+	strsplit(gsub("[()]", "", bootout$BootCIs), ",", fixed = TRUE),
+	function(bounds) sprintf("(%.2f, %.2f)", as.numeric(bounds[1]), as.numeric(bounds[2])),
+	character(1)
+)
+
+bootout |>
+	kbl(
+		format = "latex",
+		booktabs = TRUE,
+		col.names = c(
+			"Mortality", "Observed median difference", "CI method",
+			"95% confidence interval"
+		),
+		caption = "Bootstrap estimates and confidence intervals"
+	) |>
+	kable_styling(latex_options = c("striped", "hold_position"), full_width = FALSE)
+```
